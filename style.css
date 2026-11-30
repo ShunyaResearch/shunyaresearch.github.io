@@ -201,3 +201,15 @@ img {
     width: 100%;
     height: 150px;
 }
+
+/* backers */
+.backed {
+    margin: 2.2em 0 0;
+    text-align: center;
+}
+
+.backed img {
+    width: 220px;
+    max-width: 60%;
+    margin: 0.6em auto 0;
+}
