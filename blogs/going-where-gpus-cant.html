@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Going where GPUs can’t &mdash; Shunya Research</title>
+    <meta name="description"
+        content="Can intelligence run where GPUs can't reach?" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../shunya-removebg-preview.png" />
+    <link rel="stylesheet" href="../style.css" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Going where GPUs can’t" />
+    <meta property="og:description"
+        content="Can intelligence run where GPUs can't reach?" />
+    <meta property="og:image" content="https://shunyaresearch.systems/blogs/going-where-gpus-cant/media/probe.jpg" />
+    <meta property="og:url" content="https://shunyaresearch.systems/blogs/going-where-gpus-cant.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@shunyaresearch" />
+    <meta name="twitter:title" content="Going where GPUs can’t" />
+    <meta name="twitter:description"
+        content="Can intelligence run where GPUs can't reach?" />
+    <meta name="twitter:image" content="https://shunyaresearch.systems/blogs/going-where-gpus-cant/media/probe.jpg" />
+
+    <style>
+        /* this post only */
+        figure {
+            margin: 1.6em 0;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="maincontent" style="margin-top: 70px">
+        <div class="masthead">
+            <h2>Going where GPUs can’t</h2>
+            <p class="nav">
+                <a href="../index.html">Home</a>
+                <a href="../thesis.html">Thesis</a>
+                <a href="../research.html">Research</a>
+                <a href="https://spikenets.substack.com">Newsletter</a>
+                <a href="https://x.com/shunyaresearch">Updates</a>
+            </p>
+        </div>
+        <p>
+            One year ago today, Anthropic’s Claude AI planned a route for the Perseverance rover and helped it navigate the Martian terrain for about 400 meters with the help of human engineers and scientists. Route planning is not a simple task in any autonomous system on Earth, let alone on Mars. Engineers estimate Claude could autonomously perform this task for them while they can spend their time doing more productive work such as analysing data. An impressive feat no doubt. However, an important factor to consider here is that a signal takes 20 minutes one way to reach Mars from Earth. No real-time decision can be made by an AI on Earth here no matter how well it performs on ARC-AGI 10 or the newest iteration of DeepSWE bench.
+        </p>
+
+        <figure>
+            <img src="going-where-gpus-cant/media/probe.jpg" width="1440" height="1152" alt="Line drawing of a space probe with a dish antenna and a long boom, against a field of stars." />
+        </figure>
+
+        <p>
+            This is the fundamental reality of robotics, deployed robots on the extreme edge cannot afford intelligence due to a lack of networking infrastructure, and even then the latency is simply not worth it. Robots such as Perseverance, Autonomous Underwater Vehicles, Drones (like Ingenuity) etc require intelligence to live on the edge. And by intelligence we do not mean smart SLAM algorithms or other such smaller localisation and mapping algos. We mean actual intelligence, better decision making and generalisation to unseen tasks that large language models are capable of. This can only happen if intelligence is distilled down to devices that run where GPUs don’t reach.
+        </p>
+        <p>
+            Outer space and the deep sea aren’t the only environments where GPUs can’t reach. With the rise of cybernetic implants, smarter prostheses are needed. Intelligence that lives on your limbs, BCI devices that you wear. These devices cannot afford the space or cost of adding networking infrastructure around them. Algorithms and models will have to be shrunk down to be small enough to run on microcontrollers without losing their accuracy and performance. If intelligence doesn't live on the edge, users give up their privacy and depend on model providers for as long as they use the device. We have seen this before with software as a service and subscription based business models. Intelligence is becoming as basic as computation, and computation already sits in everyone's pocket. Imagine your calculator sending a request to a remote server every time you added two numbers. We would call that absurd. We are building the same expectation for intelligence. Robotics will soon be a major part of our everyday life, we will see robots as house helps, factory workers and in other form factors such as delivery robots, drones and self driving cars. They will be as abundant as our phones and computers and they cannot always rely on connectivity to a remote GPU to function.
+        </p>
+
+        <h3>How do we get there</h3>
+        <p>
+            Competing with large models is pointless, they will keep getting better and will scale with a high correlation to datacenter buildouts. Our bet is on the other end, where can robots do actual paid work. Here, they're expected to be reliable and run on hardware cheap enough to beat the cost of the labour they replace. Most robotics today work only in demos, and unlike demos an actual deployment would have to work ten thousand times while being accurate, offline and on a budget.
+        </p>
+        <p>
+            We're not at the deployment stage yet. The first step is getting this to work on laptops and consumer GPUs and scaling up the architectures, after which we move towards smaller and cheaper hardware. The jobs we're targeting are normal ones like warehouse packaging and office cleaning. Connectivity is usually available in these places, so what matters more is cost, paying for a GPU or a cloud bill on every robot eats into the margin, and a dropped connection can halt an entire shift. Sending camera feeds out of the building is also a privacy issue.
+        </p>
+        <p>
+            Our bet is on robots learning from their own experience. World models learn how an environment responds to actions, giving the agent a safe place to practise and explore, and reinforcement learning turns that practice into good decisions. Real world deployment then exposes failures that simulators and world models can't capture, and these become data for the next iteration. The whole process has to be iterative, with multiple feedback loops.
+        </p>
+        <p>
+            Some will point to Rich Sutton's Bitter Lesson, which argues that methods that scale with compute eventually beat hand built ones. While this is true, the lesson is about learning and search and not just throwing more compute at the problem or where the model runs. If more compute can effectively be turned into more intelligence all the while being in-line with the bitter lesson, we should probably optimise for it. For us, this means spending as much compute as we can on training while keeping the deployed model small. We also don't want to hand code what the robot should care about, it should learn that from what happens when it acts.
+        </p>
+        <p>
+            A lot of this is still unsolved. World models that capture what matters for decisions are an open problem and are known to hallucinate, and small policies will likely fail on things they never practised. What we want to test is whether a small model on cheap hardware, with nothing bigger to call, can do one real job offline at a reliability people would actually pay for. Can intelligence run where GPUs can't reach?
+        </p>
+        <p>
+            If it can, we're going to run AI models on probes off the shoulder of Orion, we're going to run models on BCI headsets so people can control robotic arms and wheelchairs.
+        </p>
+        <p>
+            That is where we are going. Where GPUs can't.
+        </p>
+
+        <p>
+            <a href="mailto:shunyaresearch.labs@gmail.com">shunyaresearch.labs@gmail.com</a>
+        </p>
+
+        <p><small>
+                Shunya Research &copy; 2026
+            </small>
+        </p>
+    </div>
+</body>
+
+</html>
